@@ -1,0 +1,26 @@
+{
+  "name": "super-ip-scanner",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Super IP Scanner — desktop LAN discovery & diagnostics (Windows, macOS, Linux)",
+  "author": "Mehmet PIHLIS",
+  "license": "MIT",
+  "workspaces": [
+    "packages/engine",
+    "apps/web",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n engine,ui -c cyan,magenta \"npm run dev -w @sip/engine\" \"npm run dev -w @sip/web\"",
+    "build": "npm run build -w @sip/web && npm run build -w @sip/engine",
+    "start": "npm run build && npm run start -w @sip/desktop",
+    "dist": "npm run build && npm run dist -w @sip/desktop",
+    "dist:win": "npm run dist:win -w @sip/desktop",
+    "dist:mac": "npm run build && npm run dist:mac -w @sip/desktop",
+    "dist:linux": "npm run build && npm run dist:linux -w @sip/desktop",
+    "typecheck": "npm run typecheck -w @sip/engine && npm run typecheck -w @sip/web"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

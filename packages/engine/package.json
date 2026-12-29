@@ -1,0 +1,26 @@
+{
+  "name": "@sip/engine",
+  "version": "1.0.0",
+  "private": true,
+  "author": "Mehmet PIHLIS",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "super-ip-scanner": "dist/cli.js"
+  },
+  "scripts": {
+    "dev": "tsx watch src/cli.ts --dev",
+    "build": "esbuild src/cli.ts src/index.ts --bundle --platform=node --format=esm --target=node18 --outdir=dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "oui-data": "^2.1.75"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
